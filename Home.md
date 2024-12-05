@@ -35,9 +35,57 @@ In the virtual hand interface, all moveable joints are configured for their resp
 * y: Supination/Pronation
 * z: Abduction/Adduction
 
-## Output
+List on predefined control movements:
+* Rest
+* Thumb flexion
+* Index flexion
+* Middle flexion
+* Ring flexion
+* Pinky flexion
+* Power grasp
+* Pinch
+* Tripod pinch
+
+
+## Communication Interface
+The communication with the virtual hand interface is based on the WiFi User Diagramm Protocol (UDP) on the "localhost" IP address. The transmitted bytes should be decoded in UTF-8.
+* Virtual hand interface client port: 1236
+* External client port: 1233
+
+To validate the successful communication, the external client can send a "status request" to the virtual hand interface.
+* status request: "status"
+
+The virtual hand interface responds then with a "status response".
+* status response: "active"
 
 ## Input
+The input to the virtual hand interface should be decoded in UTF-8 and the input values should be in a string list format. The list should hold at least 9 values that control the predicted hand (PH) with optional 9 values for the control hand (CH):
+
+* UTF-8 Encoded: "[PH1], [PH2], [PH3], [PH4], [PH5], [PH6], [PH7], [PH8], [PH9]" + (Optional) "[CH1], [CH2], [CH3], [CH4], [CH5], [CH6], [CH7], [CH8], [CH9]" 
+
+The individual elements describe the following:
+* XH1: Thumb Extension [-1] - Flexion [1]
+* XH2: Thumb Abduction [-1] - Adduction [1]
+* XH3: Index Extension [-1] - Flexion [1]
+* XH4: Middle Extension [-1] - Flexion [1] 
+* XH5: Ring Extension [-1] - Flexion [1] 
+* XH6: Pinky Extension [-1] - Flexion [1] 
+* NOT DEFINED -> Wrist Extension [-1] - Flexion [1] planned
+* NOT DEFINED -> Wrist Abduction [-1] - Adduction [1] planned
+* NOT DEFINED -> Wrist Supination [-1] - Pronation [1] planned
+
+If the "Use Control Stream" toggle is not activated, the optional values are ignored!
+
+Note: Currently only the control in flexion direction [0...1] works properly.
+
+Examples:
+1. Fist: "[0.67], [1], [1], [1], [1], [1], [0], [0], [0]"
+2. Pinch: "[0.45], [1], [0.6], [0], [0], [0], [0], [0], [0]"
+3. Tripod Pinch: "[0.55], [1], [0.65], [0.65], [0], [0], [0], [0], [0]"
+
+## Output
+Besides the status response, the virtual hand interface sends the current state of the control hand with a frequency of 60 Hz:
+"[CH1], [CH2], [CH3], [CH4], [CH5], [CH6], [CH7], [CH8], [CH9]" 
 
 ## Settings
 ### Control Hand Settings
