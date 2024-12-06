@@ -61,7 +61,9 @@ The virtual hand interface responds then with a "status response".
 ## Input
 The input to the virtual hand interface should be decoded in UTF-8 and the input values should be in a string list format. The list should hold at least 9 values that control the predicted hand (PH) with optional 9 values for the control hand (CH):
 
-* UTF-8 Encoded: "[PH1], [PH2], [PH3], [PH4], [PH5], [PH6], [PH7], [PH8], [PH9]" + (Optional) "[CH1], [CH2], [CH3], [CH4], [CH5], [CH6], [CH7], [CH8], [CH9]" 
+* UTF-8 Encoded:<br>
+"[PH1], [PH2], [PH3], [PH4], [PH5], [PH6], [PH7], [PH8], [PH9]" + <br>
+"[CH1], [CH2], [CH3], [CH4], [CH5], [CH6], [CH7], [CH8], [CH9]" (Optional) 
 
 The individual elements describe the following:
 * XH1: Thumb Extension [-1] - Flexion [1]
