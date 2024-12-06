@@ -48,7 +48,7 @@ List on predefined control movements:
 
 
 ## Communication Interface
-The communication with the virtual hand interface is based on the WiFi User Diagramm Protocol (UDP) on the "localhost" IP address. The transmitted bytes should be decoded in UTF-8.
+The communication with the virtual hand interface is based on the WiFi User Diagramm Protocol (UDP) on the "localhost" IP address. The transmitted bytes should be encoded in UTF-8.
 * Virtual hand interface client port: 1236
 * External client port: 1233
 
