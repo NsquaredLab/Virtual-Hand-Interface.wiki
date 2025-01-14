@@ -87,7 +87,7 @@ Examples:
 3. Tripod Pinch: "[0.55], [1], [0.65], [0.65], [0], [0], [0], [0], [0]"
 
 ## Output
-Besides the status response, the virtual hand interface sends the current state of the control hand with a frequency of 60 Hz:
+Besides the status response, the virtual hand interface sends the current state of the control hand (on port 1233) and predicted hand (on port 1234) with a frequency of 60 Hz:
 "[CH1], [CH2], [CH3], [CH4], [CH5], [CH6], [CH7], [CH8], [CH9]" 
 
 ## Settings
