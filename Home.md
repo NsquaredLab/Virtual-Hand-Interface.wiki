@@ -51,6 +51,7 @@ List on predefined control movements:
 The communication with the virtual hand interface is based on the WiFi User Diagramm Protocol (UDP) on the "localhost" IP address. The transmitted bytes should be encoded in UTF-8.
 * Virtual hand interface client port: 1236
 * External client port: 1233
+* External client port (predicted hand states): 1234
 
 To validate the successful communication, the external client can send a "status request" to the virtual hand interface.
 * status request: "status"
